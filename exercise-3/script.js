@@ -1,4 +1,4 @@
-// alert("hello test test")
+// alert("hello test test");
 
 // ส่วนที่ 1 ค่าเริ่มต่างๆ รวมไว้ที่นี่
 const GOAL = 1000000;
@@ -54,7 +54,7 @@ function simulate(monthly, rate){
 	while(balanceLocal < GOAL){
 		balanceLocal = balanceLocal + balanceLocal * monthlyRate;
 		balanceLocal = balanceLocal + monthly;
-		monthsLocal = monthsLocalCount + 1;
+		monthsLocalCount = monthsLocalCount + 1;
 
 		if (monthsLocalCount>1200) {
 			return null;
@@ -73,7 +73,7 @@ function makePlan(startAge, monthly, rate){
 	const result = simulate(monthly, rate);
 	const totalSaved = monthly * result.months;
 
-	return{
+	return {
 		startAge: startAge,
 		months: result.months,
 		monthly: monthly,
@@ -90,9 +90,9 @@ function planToTexts(plan){
 	return [
 		plan.startAge + "ปี",
 		formatTime(plan.months),
-		formatMoney(plan.monthly) + "บาท",
-		formatMoney(plan.totalSaved) + "บาท",
-		formatMoney(plan.profit) + "บาท",
+		formatMoney(plan.monthly) + " บาท",
+		formatMoney(plan.totalSaved) + " บาท",
+		formatMoney(plan.profit) + " บาท",
 		plan.endAge + " ปี"
 	];
 }
@@ -160,7 +160,7 @@ btnCalc.addEventListener("click", function () {
   // 6.6 วาดภาพสรุปลง canvas แล้วแสดงส่วนผลลัพธ์
   drawImage(rate, planNow, planLate, message);
   resultArea.hidden = false; // เลิกซ่อน → แสดงผลลัพธ์
-});
+}); 
 
 
 // ส่วนที่ 7 สร้างตารางเปรียบเทียบ
@@ -245,3 +245,5 @@ btnSave.addEventListener("click", function () {
   link.href = canvas.toDataURL("image/png");        // แปลงภาพใน canvas เป็นข้อมูล PNG
   link.click();                                     // สั่งกดลิงก์ → ดาวน์โหลด
 });
+
+
